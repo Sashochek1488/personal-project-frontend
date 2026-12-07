@@ -1,4 +1,5 @@
 const BASE_URL = "https://www.themealdb.com/api/json/v1/1";
+const API_KEY = import.meta.env.VITE_MEALDB_API_KEY;
 
 const FILTERS = {
   category: { letter: "c", field: "strCategory" },
