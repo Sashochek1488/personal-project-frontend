@@ -32,3 +32,24 @@ export async function getMealById(id) {
   const meals = toArray(data.meals);
   return meals.length > 0 ? meals[0] : null;
 }
+
+
+export async function getCategories() {
+  const data = await request("/categories.php");
+  return toArray(data.categories);
+}
+
+export async function getFilterOptions(type) {
+  const filter = FILTERS[type];
+  const data = await request("/list.php?" + filter.letter + "=list");
+  return toArray(data.meals).map((item) => item[filter.field]);
+}
+
+export async function filterMeals(type, value) {
+  const filter = FILTERS[type];
+  const text = type === "ingredient" ? value.replaceAll(" ", "_") : value;
+  const data = await request(
+    "/filter.php?" + filter.letter + "=" + encodeURIComponent(text)
+  );
+  return toArray(data.meals);
+}
