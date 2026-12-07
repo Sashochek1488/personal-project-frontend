@@ -8,7 +8,6 @@ export function validatePlanForm(day, mealType, plan, mealId) {
     errors.mealType = "Оберіть прийом їжі";
   }
 
-  // Ту саму страву не можна додати двічі в один день і прийом їжі
   if (day !== "" && mealType !== "") {
     const alreadyAdded = plan.some(
       (item) =>
