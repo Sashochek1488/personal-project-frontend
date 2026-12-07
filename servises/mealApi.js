@@ -1,0 +1,28 @@
+const BASE_URL = "https://www.themealdb.com/api/json/v1/1";
+
+const FILTERS = {
+  category: { letter: "c", field: "strCategory" },
+  area: { letter: "a", field: "strArea" },
+  ingredient: { letter: "i", field: "strIngredient" },
+};
+
+async function request(path) {
+  let response;
+  try {
+    response = await fetch(BASE_URL + path);
+  } catch (error) {
+    throw new Error("Не вдалося з’єднатися з сервером. Перевірте інтернет.");
+  }
+  if (!response.ok) {
+    throw new Error("Сервер повернув помилку " + response.status);
+  }
+  return response.json();
+}
+function toArray(meals) {
+  return Array.isArray(meals) ? meals : [];
+}
+
+export async function searchMealsByName(name) {
+  const data = await request("/search.php?s=" + encodeURIComponent(name));
+  return toArray(data.meals);
+}
