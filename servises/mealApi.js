@@ -26,3 +26,9 @@ export async function searchMealsByName(name) {
   const data = await request("/search.php?s=" + encodeURIComponent(name));
   return toArray(data.meals);
 }
+
+export async function getMealById(id) {
+  const data = await request("/lookup.php?i=" + encodeURIComponent(id));
+  const meals = toArray(data.meals);
+  return meals.length > 0 ? meals[0] : null;
+}
