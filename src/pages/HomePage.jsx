@@ -5,8 +5,8 @@ import SearchBar from "../components/SearchBar.jsx";
 import CategoryList from "../components/CategoryList.jsx";
 import RecipeGrid from "../components/RecipeGrid.jsx";
 import Loader from "../components/Loader.jsx";
-import ErrorMessage from "./components/ErrorMessage.jsx";
-import EmptyMessage from "./components/EmptyMessage.jsx";
+import ErrorMessage from "../components/ErrorMessage.jsx";
+import EmptyMessage from "../components/EmptyMessage.jsx";
 
 export default function HomePage() {
   const [params, setParams] = useSearchParams();

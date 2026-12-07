@@ -1,8 +1,8 @@
 import useFetch from "../hooks/useFetch.js";
 import { getCategories } from "../services/mealApi.js";
 import Loader from "./Loader.jsx";
-import ErrorMessage from "../ErrorMessage.jsx";
-import EmptyMessage from "../EmptyMessage.jsx";
+import ErrorMessage from "./ErrorMessage.jsx";
+import EmptyMessage from "./EmptyMessage.jsx";
 
 export default function CategoryList({ onSelect }) {
   const { data: categories, loading, error, retry } = useFetch(getCategories, []);

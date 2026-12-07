@@ -1,4 +1,4 @@
-const BASE_URL = "https://www.themealdb.com/api/json/v1/1";
+const BASE_URL = "https://www.themealdb.com/api/json/v1";
 const API_KEY = import.meta.env.VITE_MEALDB_API_KEY;
 
 const FILTERS = {
@@ -8,9 +8,12 @@ const FILTERS = {
 };
 
 async function request(path) {
+  if(!API_KEY) {
+    throw new Error("Не задано ключ API. Створіть файл .env (див. README).");
+  }
   let response;
   try {
-    response = await fetch(BASE_URL + path);
+    response = await fetch(BASE_URL + "/" + API_KEY + path);
   } catch (error) {
     throw new Error("Не вдалося з’єднатися з сервером. Перевірте інтернет.");
   }

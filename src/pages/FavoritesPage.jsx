@@ -1,6 +1,6 @@
 import useLocalStorage from "../hooks/useLocalStorage.js";
 import RecipeGrid from "../components/RecipeGrid.jsx";
-import EmptyMessage from "./components/EmptyMessage.jsx";
+import EmptyMessage from "../components/EmptyMessage.jsx";
 
 export default function FavoritesPage() {
   const [favorites, setFavorites] = useLocalStorage("favorites", []);

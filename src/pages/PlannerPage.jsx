@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import useLocalStorage from "../hooks/useLocalStorage.js";
 import WeekPlan from "../components/WeekPlan.jsx";
-import EmptyMessage from "./components/EmptyMessage.jsx";
+import EmptyMessage from "../components/EmptyMessage.jsx";
 
 export default function PlannerPage() {
   const [plan, setPlan] = useLocalStorage("plan", []);

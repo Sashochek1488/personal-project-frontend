@@ -5,8 +5,8 @@ import { getMealById } from "../services/mealApi.js";
 import { getIngredients, splitInstructions } from "../utils/recipe.js";
 import PlanForm from "../components/PlanForm.jsx";
 import Loader from "../components/Loader.jsx";
-import ErrorMessage from "./components/ErrorMessage.jsx";
-import EmptyMessage from "./components/EmptyMessage.jsx";
+import ErrorMessage from "../components/ErrorMessage.jsx";
+import EmptyMessage from "../components/EmptyMessage.jsx";
 
 export default function RecipePage() {
   const { id } = useParams();

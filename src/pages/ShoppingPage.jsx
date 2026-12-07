@@ -1,7 +1,7 @@
 import useLocalStorage from "../hooks/useLocalStorage.js";
 import { buildShoppingList } from "../utils/shopping.js";
 import ShoppingList from "../components/ShoppingList.jsx";
-import EmptyMessage from "./components/EmptyMessage.jsx";
+import EmptyMessage from "../components/EmptyMessage.jsx";
 
 export default function ShoppingPage() {
   const [plan] = useLocalStorage("plan", []);
